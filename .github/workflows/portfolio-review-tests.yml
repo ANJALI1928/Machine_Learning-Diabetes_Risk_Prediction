@@ -1,0 +1,18 @@
+name: Portfolio review tests
+on:
+  push:
+    branches: ['review/remaining-tests']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -c "import csv,pathlib; p=pathlib.Path('diabetes.csv'); rows=list(csv.reader(p.open())); assert len(rows)>1; assert all(len(r)==len(rows[0]) for r in rows); assert pathlib.Path('diabetes_project.html').stat().st_size>0; print(len(rows)-1,'data rows; report present')"
